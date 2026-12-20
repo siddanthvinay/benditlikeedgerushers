@@ -1,23 +1,336 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { BendChart } from "@/components/site/BendChart";
+import bendDiagram from "@/assets/bend-diagram.png.asset.json";
+import { Leaderboard } from "@/components/site/Leaderboard";
+import { Scorecard } from "@/components/site/Scorecard";
+import { DEFAULT_DIR, DEFAULT_SORT, isSortKey, type SortDir, type SortKey } from "@/lib/data";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Bend It Like Edge Rushers — The Edge-ometry of Turning the Corner";
+const DESCRIPTION =
+  "An NFL Big Data Bowl 2027 project that measures bend on 13,217 pass rushes by 43 edge rushers and tests which Combine drills predict it.";
+
+const WRITEUP_URL =
+  "https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/new-writeup-1797698794909";
+const CODE_URL = "https://www.kaggle.com/code/siddgoat/bend-it-like-edge-rushers";
+
+type LeaderboardSearch = { q?: string; sort?: SortKey; dir?: SortDir };
+
+function buildSearch(q: string, sort: SortKey, dir: SortDir): LeaderboardSearch {
+  const next: LeaderboardSearch = {};
+  if (q) next.q = q;
+  if (sort !== DEFAULT_SORT || dir !== DEFAULT_DIR) {
+    next.sort = sort;
+    next.dir = dir;
+  }
+  return next;
+}
+
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): LeaderboardSearch => {
+    const next: LeaderboardSearch = {};
+    const q = search["q"];
+    const sort = search["sort"];
+    const dir = search["dir"];
+    if (typeof q === "string" && q) next.q = q;
+    if (isSortKey(sort)) next.sort = sort;
+    if (dir === "asc" || dir === "desc") next.dir = dir;
+    return next;
+  },
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const NAV_LINKS = [
+  { href: "#bend", label: "What is bend?" },
+  { href: "#leaderboard", label: "Leaderboard" },
+  { href: "#results", label: "Does it matter?" },
+  { href: "#scorecard", label: "Combine" },
+  { href: "#takeaways", label: "Takeaways" },
+];
+
+const HERO_STATS = [
+  { value: "13,217", label: "rushes" },
+  { value: "43", label: "edge rushers" },
+  { value: "2023 to 2025", label: "seasons" },
+];
+
+const TAKEAWAYS = [
+  {
+    title: "Weigh the 10-yard split more.",
+    body: "Along with weight, it was the best Combine predictor of game bend, even after accounting for draft slot.",
+  },
+  {
+    title: "Do not rely on the hoop drill.",
+    body: "The drill that looks the most like bend did not predict it.",
+  },
+  {
+    title: "Track bend during the season.",
+    body: "It repeats quickly, so it can show an edge's skill before his pressure numbers do.",
+  },
+];
+
+function Section({
+  id,
+  eyebrow,
+  title,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="h-0.5 w-8 rounded-full bg-orange" aria-hidden="true" />
+          {eyebrow}
+        </p>
+        <h2 id={`${id}-title`} className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          {title}
+        </h2>
+        <div className="mt-8 sm:mt-10">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function SiteNav() {
+  return (
+    <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-2.5 sm:px-8 md:flex-row md:items-center md:justify-between md:py-3">
+        <a href="#top" className="shrink-0 text-base font-bold tracking-tight">
+          Bend It Like <span className="text-blue">Edge Rushers</span>
+        </a>
+        <nav aria-label="Sections" className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+          <ul className="flex w-max gap-1 text-sm font-medium">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="block whitespace-nowrap rounded-full px-3 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="scroll-mt-28 bg-primary text-primary-foreground">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-28 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange sm:text-sm">
+              NFL Big Data Bowl 2027 · University Track
+            </p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              Bend It Like Edge Rushers
+            </h1>
+            <p className="mt-5 text-xl text-primary-foreground/80 sm:text-2xl">
+              The Edge-ometry of Turning the Corner
+            </p>
+          </div>
+          <figure>
+            <div className="aspect-video overflow-hidden rounded-2xl bg-primary-foreground/10 shadow-card ring-1 ring-primary-foreground/15">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/JEa7M4uo0Ds"
+                title="Laiatu Latu bends the edge for a strip-sack against Detroit"
+                className="size-full"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-primary-foreground/70">
+              Laiatu Latu bends the edge for a strip-sack against Detroit (2024, Week 12)
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div className="bg-background">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <dl className="grid -translate-y-1/2 grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
+            {HERO_STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col-reverse rounded-2xl border bg-card px-6 py-5 text-card-foreground shadow-card"
+              >
+                <dt className="mt-1 text-sm font-medium text-muted-foreground">{stat.label}</dt>
+                <dd className="text-3xl font-bold tracking-tight sm:text-4xl">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Index() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const query = search.q ?? "";
+  const sort = search.sort ?? DEFAULT_SORT;
+  const dir = search.dir ?? DEFAULT_DIR;
+
+  const update = (nextQuery: string, nextSort: SortKey, nextDir: SortDir) => {
+    void navigate({
+      to: ".",
+      search: buildSearch(nextQuery, nextSort, nextDir),
+      replace: true,
+      resetScroll: false,
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <SiteNav />
+      <main>
+        <Hero />
+
+        <Section id="bend" eyebrow="The idea" title="What is bend?">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+            <p className="text-lg leading-relaxed text-foreground/85">
+              Scouts call it bend: dipping the shoulder, leaning, and turning the corner without losing speed.
+              To run a curve, a player has to push sideways into the ground. The faster he goes and the tighter
+              he turns, the harder he pushes. In physics, that sideways force is speed squared divided by the
+              radius of the turn (<span className="whitespace-nowrap font-semibold text-foreground">v² ÷ r</span>).
+              I measured it every 0.1 seconds on every rush using NFL tracking data.
+            </p>
+            <div className="rounded-2xl border bg-card p-4 shadow-card sm:p-6">
+              <img
+                src={bendDiagram.url}
+                alt="Diagram of an edge rusher bending around the corner, showing speed, turn radius and the sideways force"
+                width={1032}
+                height={863}
+                loading="lazy"
+                className="h-auto w-full rounded-lg"
+              />
+            </div>
+          </div>
+        </Section>
+
+        <div className="border-y bg-card/60">
+          <Section id="leaderboard" eyebrow="The rankings" title="Leaderboard">
+            <Leaderboard
+              query={query}
+              sort={sort}
+              dir={dir}
+              onQueryChange={(next) => update(next, sort, dir)}
+              onSortChange={(nextSort, nextDir) => update(query, nextSort, nextDir)}
+            />
+            <p className="mt-4 text-sm text-muted-foreground">
+              Edges with at least 50 regular-season rushes, 2023 to 2025.
+            </p>
+          </Section>
+        </div>
+
+        <Section id="results" eyebrow="The payoff" title="Does bend matter?">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
+            <div className="rounded-2xl border bg-card p-4 shadow-card sm:p-6">
+              <BendChart />
+            </div>
+            <div className="flex flex-col gap-6">
+              <p className="text-lg leading-relaxed text-foreground/85">
+                Edges in the highest bend group got pressure on 16% of rushes, compared to 9% in the lowest.
+                Over a 400-rush season, that is about 26 more pressures.
+              </p>
+              <div>
+                <div className="grid grid-cols-2 gap-3 sm:gap-5">
+                  <div className="rounded-2xl border bg-card p-5 shadow-card">
+                    <p className="text-sm font-medium text-muted-foreground">Bend reliability</p>
+                    <p className="mt-1 text-4xl font-bold tracking-tight text-blue">0.87</p>
+                  </div>
+                  <div className="rounded-2xl border bg-card p-5 shadow-card">
+                    <p className="text-sm font-medium text-muted-foreground">Pressure reliability</p>
+                    <p className="mt-1 text-4xl font-bold tracking-tight">0.60</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Bend shows an edge's true skill faster than pressure does.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <div className="border-y bg-card/60">
+          <Section id="scorecard" eyebrow="The Combine" title="Combine scorecard">
+            <p className="mb-6 max-w-3xl text-lg leading-relaxed text-foreground/85">
+              I tested 22 Combine measures against game bend. The 10-yard split and weight were the only
+              measures that held up after correcting for testing so many.
+            </p>
+            <Scorecard />
+          </Section>
+        </div>
+
+        <Section id="takeaways" eyebrow="What to do with it" title="Takeaways for NFL teams">
+          <ol className="grid gap-5 md:grid-cols-3">
+            {TAKEAWAYS.map((item, index) => (
+              <li key={item.title} className="rounded-2xl border bg-card p-6 shadow-card sm:p-7">
+                <span
+                  className="flex size-9 items-center justify-center rounded-full bg-orange text-sm font-bold text-orange-foreground"
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="mt-5 text-xl font-bold tracking-tight">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      </main>
+
+      <footer className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-lg font-semibold">Built by Siddanth Vinay · University of Maryland</p>
+            <p className="mt-2 max-w-xl text-sm text-primary-foreground/70">
+              All results are derived from NFL Big Data Bowl 2027 data. No raw data is hosted on this site.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={WRITEUP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-orange-foreground transition-opacity hover:opacity-90"
+            >
+              Read the Kaggle Writeup
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={CODE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-primary-foreground/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-primary-foreground/10"
+            >
+              View the Code on Kaggle
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

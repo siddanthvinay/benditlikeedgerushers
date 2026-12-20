@@ -1,0 +1,118 @@
+{
+ "rushes": 13217,
+ "edges": 43,
+ "seasons": "2023-2025",
+ "reliability": {
+  "bend": 0.87,
+  "pressure": 0.6
+ },
+ "year_to_year": {
+  "bend": 0.41,
+  "pressure": 0.37
+ },
+ "bend_to_pressure": {
+  "raw": 0.45,
+  "after_weight": 0.43,
+  "after_weight_and_slot": 0.36
+ },
+ "pressure_by_bend_group": [
+  0.093,
+  0.105,
+  0.112,
+  0.142,
+  0.157
+ ],
+ "extra_pressures_per_400_rushes": 26,
+ "checks": {
+  "non_pressure_rushes": [
+   0.33,
+   0.22
+  ],
+  "odd_to_even_games": [
+   0.43,
+   0.3
+  ],
+  "adds_beyond_pressure": 0.29
+ },
+ "speed": {
+  "speed_vs_bend": 0.67,
+  "bend_to_pressure_after_speed": 0.16,
+  "speed_to_pressure": 0.51
+ },
+ "split_groups": [
+  {
+   "group": "Fastest third",
+   "split": "1.54-1.62",
+   "median_bend": 2.27,
+   "turning_part": 0.07
+  },
+  {
+   "group": "Middle third",
+   "split": "1.62-1.65",
+   "median_bend": 1.97,
+   "turning_part": -0.15
+  },
+  {
+   "group": "Slowest third",
+   "split": "1.66-1.73",
+   "median_bend": 1.8,
+   "turning_part": -0.18
+  }
+ ],
+ "model": {
+  "inputs": [
+   "10-yard split",
+   "weight"
+  ],
+  "loo_r2": 0.45,
+  "loo_rank_corr": 0.63,
+  "n": 33
+ },
+ "hoop": {
+  "repeat": {
+   "time": 0.72,
+   "loop_speed": 0.7,
+   "sideways_force": 0.28
+  },
+  "to_bend_after_weight_and_slot": {
+   "time": 0.14,
+   "loop_speed": 0.1,
+   "sideways_force": 0.26
+  }
+ },
+ "career": {
+  "raw": 0.44,
+  "after_slot": 0.21,
+  "after_slot_interval": [
+   -0.1,
+   0.46
+  ],
+  "after_slot_and_weight": 0.37,
+  "thirds": [
+   {
+    "group": "Top third",
+    "edges": 14,
+    "median_snaps_pct": 0.69,
+    "pro_bowlers": [
+     "Will Anderson",
+     "Byron Young",
+     "Jared Verse"
+    ]
+   },
+   {
+    "group": "Middle third",
+    "edges": 14,
+    "median_snaps_pct": 0.54,
+    "pro_bowlers": [
+     "Tuli Tuipulotu"
+    ]
+   },
+   {
+    "group": "Bottom third",
+    "edges": 15,
+    "median_snaps_pct": 0.39,
+    "pro_bowlers": []
+   }
+  ]
+ }
+}

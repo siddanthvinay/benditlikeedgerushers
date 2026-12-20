@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Data
+
+- No backend: site data is static JSON in `public/data/`, fetched in the browser and
+  validated by the zod schemas in `src/lib/data.ts`. Why: the owner asked for a
+  backend-free site that hosts only derived results.
