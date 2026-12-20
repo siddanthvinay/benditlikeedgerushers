@@ -47,6 +47,9 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
   const minBend = Math.min(...bends);
   const maxBend = Math.max(...bends);
   const rows = data ? sortEdges(filterEdges(data, query), sort, dir) : [];
+  // Rank by bend across all edges (1 = highest), independent of search and sort.
+  const bendRank = new Map(sortEdges(data ?? [], "bend", "desc").map((edge, i) => [edge.name, i + 1]));
+  const columnCount = COLUMNS.length + 1;
 
   const handleSort = (column: (typeof COLUMNS)[number]) => {
     if (column.key === sort) {
@@ -82,6 +85,11 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
         <table className="w-full min-w-[820px] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-muted/60 text-left">
+              <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold">
+                <abbr title="Rank by bend" className="no-underline">
+                  #
+                </abbr>
+              </th>
               {COLUMNS.map((column) => {
                 const active = column.key === sort;
                 const Icon = !active ? ArrowUpDown : dir === "asc" ? ArrowUp : ArrowDown;
@@ -110,6 +118,7 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
           <tbody className="tabular-nums">
             {rows.map((edge) => (
               <tr key={edge.name} className="border-b last:border-b-0 hover:bg-muted/40">
+                <td className="px-4 py-2.5 text-right text-muted-foreground">{bendRank.get(edge.name)}</td>
                 <th scope="row" className="whitespace-nowrap px-4 py-2.5 text-left font-semibold">
                   {edge.name}
                 </th>
@@ -131,21 +140,21 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
             ))}
             {isPending && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-10 text-center text-muted-foreground">
+                <td colSpan={columnCount} className="px-4 py-10 text-center text-muted-foreground">
                   Loading the leaderboard…
                 </td>
               </tr>
             )}
             {isError && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-10 text-center text-muted-foreground">
+                <td colSpan={columnCount} className="px-4 py-10 text-center text-muted-foreground">
                   The leaderboard could not be loaded. Please refresh the page.
                 </td>
               </tr>
             )}
             {data && rows.length === 0 && (
               <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-10 text-center text-muted-foreground">
+                <td colSpan={columnCount} className="px-4 py-10 text-center text-muted-foreground">
                   No edge rushers match “{query}”.
                 </td>
               </tr>

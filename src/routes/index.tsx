@@ -1,19 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import type { ReactNode } from "react";
 import { BendChart } from "@/components/site/BendChart";
-import bendDiagram from "@/assets/bend-diagram.png.asset.json";
+import bendDiagram from "@/assets/bend-diagram.png";
 import { Leaderboard } from "@/components/site/Leaderboard";
 import { Scorecard } from "@/components/site/Scorecard";
 import { DEFAULT_DIR, DEFAULT_SORT, isSortKey, type SortDir, type SortKey } from "@/lib/data";
 
-const TITLE = "Bend It Like Edge Rushers — The Edge-ometry of Turning the Corner";
+const TITLE = "Bend It Like Edge Rushers";
 const DESCRIPTION =
   "An NFL Big Data Bowl 2027 project that measures bend on 13,217 pass rushes by 43 edge rushers and tests which Combine drills predict it.";
 
-const WRITEUP_URL =
-  "https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/new-writeup-1797698794909";
+const WRITEUP_URL = "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027";
 const CODE_URL = "https://www.kaggle.com/code/siddgoat/bend-it-like-edge-rushers";
+const GITHUB_URL = "https://github.com/siddanthvinay";
+const LINKEDIN_URL = "https://www.linkedin.com/in/siddanthvinay/";
 
 type LeaderboardSearch = { q?: string; sort?: SortKey; dir?: SortDir };
 
@@ -218,7 +219,7 @@ function Index() {
             </p>
             <div className="rounded-2xl border bg-card p-4 shadow-card sm:p-6">
               <img
-                src={bendDiagram.url}
+                src={bendDiagram}
                 alt="Diagram of an edge rusher bending around the corner, showing speed, turn radius and the sideways force"
                 width={1032}
                 height={863}
@@ -240,6 +241,9 @@ function Index() {
             />
             <p className="mt-4 text-sm text-muted-foreground">
               Edges with at least 50 regular-season rushes, 2023 to 2025.
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Edges with fewer than 75 rushes have less certain scores.
             </p>
           </Section>
         </div>
@@ -304,7 +308,29 @@ function Index() {
       <footer className="bg-primary text-primary-foreground">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-lg font-semibold">Built by Siddanth Vinay · University of Maryland</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="text-lg font-semibold">Built by Siddanth Vinay · University of Maryland</p>
+              <div className="flex items-center gap-1">
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Siddanth Vinay on GitHub"
+                  className="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-primary-foreground/10"
+                >
+                  <Github className="size-5" aria-hidden="true" />
+                </a>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Siddanth Vinay on LinkedIn"
+                  className="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-primary-foreground/10"
+                >
+                  <Linkedin className="size-5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
             <p className="mt-2 max-w-xl text-sm text-primary-foreground/70">
               All results are derived from NFL Big Data Bowl 2027 data. No raw data is hosted on this site.
             </p>
@@ -316,7 +342,7 @@ function Index() {
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-orange-foreground transition-opacity hover:opacity-90"
             >
-              Read the Kaggle Writeup
+              Kaggle Writeup (Coming Soon)
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
             <a
