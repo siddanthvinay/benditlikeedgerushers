@@ -17,6 +17,9 @@ const edge = (name: string, bend: number, pick: number | null, split: number | n
   game_speed: 5.5,
   pressure_rate: 0.1,
   ten_yd_split: split,
+  turning_part: 0,
+  role: "Edge",
+  low_volume: false,
 });
 
 const edges = [edge("Low", 1.4, 30, 1.7), edge("High", 2.6, null, null), edge("Mid", 2.0, 5, 1.6)];

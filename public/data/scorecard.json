@@ -1,200 +1,310 @@
 [
  {
-  "measure":"10-yard split",
-  "n":33,
-  "raw":0.67,
-  "weight":0.59,
-  "weight_and_slot":0.55,
-  "label":"Predictive",
-  "pressure_weight_and_slot":0.22
+  "measure": "10-yard split",
+  "n": 33,
+  "raw": 0.67,
+  "weight": 0.59,
+  "weight_and_slot": 0.55,
+  "label": "Predictive",
+  "pressure_weight_and_slot": 0.22,
+  "interval": [
+   0.31,
+   0.72
+  ],
+  "survives_correction": true
  },
  {
-  "measure":"Weight (lighter)",
-  "n":43,
-  "raw":0.39,
-  "weight":null,
-  "weight_and_slot":0.5,
-  "label":"Predictive",
-  "pressure_weight_and_slot":0.17
+  "measure": "Weight (lighter)",
+  "n": 43,
+  "raw": 0.39,
+  "weight": null,
+  "weight_and_slot": 0.5,
+  "label": "Predictive",
+  "pressure_weight_and_slot": 0.17,
+  "interval": [
+   0.27,
+   0.66
+  ],
+  "survives_correction": true
  },
  {
-  "measure":"40 time",
-  "n":33,
-  "raw":0.57,
-  "weight":0.46,
-  "weight_and_slot":0.33,
-  "label":"Predictive",
-  "pressure_weight_and_slot":0.13
+  "measure": "40 time",
+  "n": 33,
+  "raw": 0.57,
+  "weight": 0.46,
+  "weight_and_slot": 0.33,
+  "label": "Predictive",
+  "pressure_weight_and_slot": 0.13,
+  "interval": [
+   0.03,
+   0.57
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"40 speed at 10 yds",
-  "n":32,
-  "raw":0.52,
-  "weight":0.4,
-  "weight_and_slot":0.32,
-  "label":"Weak",
-  "pressure_weight_and_slot":0.07
+  "measure": "40 speed at 10 yds",
+  "n": 32,
+  "raw": 0.52,
+  "weight": 0.4,
+  "weight_and_slot": 0.32,
+  "label": "Weak",
+  "pressure_weight_and_slot": 0.07,
+  "interval": [
+   -0.02,
+   0.6
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"40 top speed",
-  "n":32,
-  "raw":0.46,
-  "weight":0.37,
-  "weight_and_slot":0.31,
-  "label":"Predictive",
-  "pressure_weight_and_slot":0.02
+  "measure": "40 top speed",
+  "n": 32,
+  "raw": 0.46,
+  "weight": 0.37,
+  "weight_and_slot": 0.31,
+  "label": "Predictive",
+  "pressure_weight_and_slot": 0.02,
+  "interval": [
+   0.03,
+   0.55
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Hoop sideways force",
-  "n":40,
-  "raw":0.26,
-  "weight":null,
-  "weight_and_slot":0.26,
-  "label":"Weak",
-  "pressure_weight_and_slot":0.19
+  "measure": "Hoop sideways force",
+  "n": 40,
+  "raw": 0.26,
+  "weight": null,
+  "weight_and_slot": 0.26,
+  "label": "Weak",
+  "pressure_weight_and_slot": 0.19,
+  "interval": [
+   0.0,
+   0.49
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Vertical",
-  "n":38,
-  "raw":0.34,
-  "weight":0.25,
-  "weight_and_slot":0.22,
-  "label":"Weak",
-  "pressure_weight_and_slot":0.0
+  "measure": "Vertical",
+  "n": 38,
+  "raw": 0.34,
+  "weight": 0.25,
+  "weight_and_slot": 0.22,
+  "label": "Weak",
+  "pressure_weight_and_slot": 0.0,
+  "interval": [
+   -0.06,
+   0.51
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"NGS athleticism",
-  "n":43,
-  "raw":0.21,
-  "weight":0.37,
-  "weight_and_slot":0.2,
-  "label":"Weak",
-  "pressure_weight_and_slot":0.17
+  "measure": "NGS athleticism",
+  "n": 43,
+  "raw": 0.21,
+  "weight": 0.37,
+  "weight_and_slot": 0.2,
+  "label": "Weak",
+  "pressure_weight_and_slot": 0.17,
+  "interval": [
+   -0.09,
+   0.46
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Hoop time",
-  "n":40,
-  "raw":0.35,
-  "weight":null,
-  "weight_and_slot":0.14,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.07
+  "measure": "Hoop time",
+  "n": 40,
+  "raw": 0.35,
+  "weight": null,
+  "weight_and_slot": 0.14,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.07,
+  "interval": [
+   -0.1,
+   0.39
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Four bag avg speed",
-  "n":39,
-  "raw":0.37,
-  "weight":0.31,
-  "weight_and_slot":0.11,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.04
+  "measure": "Four bag avg speed",
+  "n": 39,
+  "raw": 0.37,
+  "weight": 0.31,
+  "weight_and_slot": 0.11,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.04,
+  "interval": [
+   -0.19,
+   0.39
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Hoop loop speed",
-  "n":40,
-  "raw":0.09,
-  "weight":null,
-  "weight_and_slot":0.1,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.18
+  "measure": "Hoop loop speed",
+  "n": 40,
+  "raw": 0.09,
+  "weight": null,
+  "weight_and_slot": 0.1,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.18,
+  "interval": [
+   -0.2,
+   0.38
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Pass rush drill avg speed",
-  "n":40,
-  "raw":0.03,
-  "weight":0.02,
-  "weight_and_slot":0.09,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.05
+  "measure": "Pass rush drill avg speed",
+  "n": 40,
+  "raw": 0.03,
+  "weight": 0.02,
+  "weight_and_slot": 0.09,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.05,
+  "interval": [
+   -0.21,
+   0.34
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Back pedal top speed",
-  "n":36,
-  "raw":0.26,
-  "weight":0.23,
-  "weight_and_slot":0.08,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.02
+  "measure": "Back pedal top speed",
+  "n": 36,
+  "raw": 0.26,
+  "weight": 0.23,
+  "weight_and_slot": 0.08,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.02,
+  "interval": [
+   -0.29,
+   0.42
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Pass rush drill top speed",
-  "n":40,
-  "raw":0.16,
-  "weight":0.07,
-  "weight_and_slot":0.04,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.08
+  "measure": "Pass rush drill top speed",
+  "n": 40,
+  "raw": 0.16,
+  "weight": 0.07,
+  "weight_and_slot": 0.04,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.08,
+  "interval": [
+   -0.26,
+   0.31
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Hoop avg speed",
-  "n":40,
-  "raw":-0.01,
-  "weight":-0.1,
-  "weight_and_slot":-0.05,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.07
+  "measure": "Hoop avg speed",
+  "n": 40,
+  "raw": -0.01,
+  "weight": -0.1,
+  "weight_and_slot": -0.05,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.07,
+  "interval": [
+   -0.28,
+   0.2
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Wave drill avg speed",
-  "n":40,
-  "raw":0.03,
-  "weight":-0.02,
-  "weight_and_slot":-0.07,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.04
+  "measure": "Wave drill avg speed",
+  "n": 40,
+  "raw": 0.03,
+  "weight": -0.02,
+  "weight_and_slot": -0.07,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.04,
+  "interval": [
+   -0.32,
+   0.18
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Broad jump",
-  "n":38,
-  "raw":0.36,
-  "weight":0.1,
-  "weight_and_slot":-0.08,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.02
+  "measure": "Broad jump",
+  "n": 38,
+  "raw": 0.36,
+  "weight": 0.1,
+  "weight_and_slot": -0.08,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.02,
+  "interval": [
+   -0.36,
+   0.23
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Run and club top speed",
-  "n":40,
-  "raw":0.0,
-  "weight":-0.06,
-  "weight_and_slot":-0.1,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.05
+  "measure": "Run and club top speed",
+  "n": 40,
+  "raw": 0.0,
+  "weight": -0.06,
+  "weight_and_slot": -0.1,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.05,
+  "interval": [
+   -0.37,
+   0.19
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"3-cone",
-  "n":15,
-  "raw":0.28,
-  "weight":0.03,
-  "weight_and_slot":-0.18,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.18
+  "measure": "3-cone",
+  "n": 15,
+  "raw": 0.28,
+  "weight": 0.03,
+  "weight_and_slot": -0.18,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.18,
+  "interval": [
+   -0.76,
+   0.34
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Arm length",
-  "n":43,
-  "raw":-0.09,
-  "weight":-0.12,
-  "weight_and_slot":-0.21,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":-0.23
+  "measure": "Arm length",
+  "n": 43,
+  "raw": -0.09,
+  "weight": -0.12,
+  "weight_and_slot": -0.21,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": -0.23,
+  "interval": [
+   -0.48,
+   0.09
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Body control avg speed",
-  "n":39,
-  "raw":-0.17,
-  "weight":-0.21,
-  "weight_and_slot":-0.21,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.05
+  "measure": "Body control avg speed",
+  "n": 39,
+  "raw": -0.17,
+  "weight": -0.21,
+  "weight_and_slot": -0.21,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.05,
+  "interval": [
+   -0.47,
+   0.11
+  ],
+  "survives_correction": false
  },
  {
-  "measure":"Short shuttle",
-  "n":16,
-  "raw":0.26,
-  "weight":0.23,
-  "weight_and_slot":-0.22,
-  "label":"Ignorable",
-  "pressure_weight_and_slot":0.05
+  "measure": "Short shuttle",
+  "n": 16,
+  "raw": 0.26,
+  "weight": 0.23,
+  "weight_and_slot": -0.22,
+  "label": "Ignorable",
+  "pressure_weight_and_slot": 0.05,
+  "interval": [
+   -0.57,
+   0.26
+  ],
+  "survives_correction": false
  }
 ]

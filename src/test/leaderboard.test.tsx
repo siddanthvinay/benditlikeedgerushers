@@ -14,6 +14,9 @@ const edge = (name: string, bend: number, rushes: number): Edge => ({
   game_speed: 5.5,
   pressure_rate: 0.1,
   ten_yd_split: 1.6,
+  turning_part: 0,
+  role: "Edge",
+  low_volume: false,
 });
 
 const EDGES = [edge("Low", 1.4, 300), edge("High", 2.6, 100), edge("Mid", 2.0, 200)];

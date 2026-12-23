@@ -1,5 +1,5 @@
 {
- "rushes": 13217,
+ "rushes": 12519,
  "edges": 43,
  "seasons": "2023-2025",
  "reliability": {
@@ -85,7 +85,7 @@
   "after_slot": 0.21,
   "after_slot_interval": [
    -0.1,
-   0.46
+   0.47
   ],
   "after_slot_and_weight": 0.37,
   "thirds": [
@@ -114,5 +114,34 @@
     "pro_bowlers": []
    }
   ]
+ },
+ "rushes_scored_all_edges": 13217,
+ "robustness": {
+  "full_time_edges_only": {
+   "edges": 38,
+   "bend_reliability": 0.82,
+   "bend_to_pressure_after_weight_and_slot": 0.41,
+   "bend_to_pressure_after_speed": 0.28,
+   "split_to_bend_after_weight_and_slot": 0.44,
+   "loo_r2_split_and_weight": 0.11
+  },
+  "settings": {
+   "same_order_as_main": [
+    0.84,
+    0.98
+   ],
+   "reliability": [
+    0.73,
+    0.87
+   ],
+   "bend_to_pressure_after_weight_and_slot": [
+    0.25,
+    0.45
+   ],
+   "split_to_bend_after_weight_and_slot": [
+    0.4,
+    0.61
+   ]
+  }
  }
 }

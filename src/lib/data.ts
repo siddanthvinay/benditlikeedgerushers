@@ -10,12 +10,38 @@ const edgeSchema = z.object({
   game_speed: z.number(),
   pressure_rate: z.number(),
   ten_yd_split: z.number().nullable(),
+  /** Bend beyond what the edge's game speed predicts. */
+  turning_part: z.number(),
+  role: z.enum(["Edge", "Lines up inside"]),
+  /** True when the edge has fewer than 75 rushes. */
+  low_volume: z.boolean(),
 });
 export type Edge = z.infer<typeof edgeSchema>;
 
+const rangeSchema = z.tuple([z.number(), z.number()]);
+
 const keyResultsSchema = z.object({
   pressure_by_bend_group: z.array(z.number()),
+  rushes: z.number(),
+  rushes_scored_all_edges: z.number(),
+  robustness: z.object({
+    full_time_edges_only: z.object({
+      edges: z.number(),
+      bend_reliability: z.number(),
+      bend_to_pressure_after_weight_and_slot: z.number(),
+      bend_to_pressure_after_speed: z.number(),
+      split_to_bend_after_weight_and_slot: z.number(),
+      loo_r2_split_and_weight: z.number(),
+    }),
+    settings: z.object({
+      same_order_as_main: rangeSchema,
+      reliability: rangeSchema,
+      bend_to_pressure_after_weight_and_slot: rangeSchema,
+      split_to_bend_after_weight_and_slot: rangeSchema,
+    }),
+  }),
 });
+export type KeyResults = z.infer<typeof keyResultsSchema>;
 
 const scorecardRowSchema = z.object({
   measure: z.string(),
@@ -25,6 +51,9 @@ const scorecardRowSchema = z.object({
   weight_and_slot: z.number().nullable(),
   label: z.string(),
   pressure_weight_and_slot: z.number().nullable(),
+  /** 90% interval for the after weight + draft slot value, as [low, high]. */
+  interval: rangeSchema,
+  survives_correction: z.boolean(),
 });
 export type ScorecardRow = z.infer<typeof scorecardRowSchema>;
 
@@ -59,6 +88,7 @@ export const SORT_KEYS = [
   "pick",
   "rushes",
   "bend",
+  "turning_part",
   "game_speed",
   "pressure_rate",
   "ten_yd_split",
@@ -111,6 +141,18 @@ export function formatCorrelation(value: number | null): string {
   if (value === null) return "–";
   const text = Math.abs(value).toFixed(2);
   return value < 0 && text !== "0.00" ? `−${text}` : text;
+}
+
+/** Two decimals with an explicit sign: "+0.33", "-0.45". */
+export function formatSigned(value: number): string {
+  const text = Math.abs(value).toFixed(2);
+  if (text === "0.00") return text;
+  return `${value < 0 ? "-" : "+"}${text}`;
+}
+
+/** A [low, high] interval as "0.31 to 0.72". */
+export function formatInterval([low, high]: readonly [number, number]): string {
+  return `${formatCorrelation(low)} to ${formatCorrelation(high)}`;
 }
 
 /** Where a value sits between the lowest (0) and highest (1) in the list. */

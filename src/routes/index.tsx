@@ -9,7 +9,7 @@ import { DEFAULT_DIR, DEFAULT_SORT, isSortKey, type SortDir, type SortKey } from
 
 const TITLE = "Bend It Like Edge Rushers";
 const DESCRIPTION =
-  "An NFL Big Data Bowl 2027 project that measures bend on 13,217 pass rushes by 43 edge rushers and tests which Combine drills predict it.";
+  "An NFL Big Data Bowl 2027 project that measures bend on 12,519 pass rushes by 43 edge rushers and tests which Combine drills predict it.";
 
 const WRITEUP_URL = "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027";
 const CODE_URL = "https://www.kaggle.com/code/siddgoat/bend-it-like-edge-rushers";
@@ -61,7 +61,7 @@ const NAV_LINKS = [
 ];
 
 const HERO_STATS = [
-  { value: "13,217", label: "rushes" },
+  { value: "12,519", label: "rushes" },
   { value: "43", label: "edge rushers" },
   { value: "2023 to 2025", label: "seasons" },
 ];
@@ -245,6 +245,9 @@ function Index() {
             <p className="mt-1 text-sm text-muted-foreground">
               Edges with fewer than 75 rushes have less certain scores.
             </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Turning part is bend beyond what an edge's game speed predicts.
+            </p>
           </Section>
         </div>
 
@@ -257,6 +260,10 @@ function Index() {
               <p className="text-lg leading-relaxed text-foreground/85">
                 Edges in the highest bend group got pressure on 16% of rushes, compared to 9% in the lowest.
                 Over a 400-rush season, that is about 26 more pressures.
+              </p>
+              <p className="leading-relaxed text-muted-foreground">
+                Five of the 43 edges mostly line up inside. Without them, bend's link to pressure grows from
+                0.36 to 0.41 after weight and draft slot.
               </p>
               <div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-5">

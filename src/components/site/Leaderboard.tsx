@@ -6,6 +6,7 @@ import {
   filterEdges,
   formatPercent,
   formatPick,
+  formatSigned,
   formatSplit,
   scalePosition,
   sortEdges,
@@ -19,6 +20,7 @@ const COLUMNS: { key: SortKey; label: string; numeric: boolean }[] = [
   { key: "pick", label: "Pick", numeric: true },
   { key: "rushes", label: "Rushes", numeric: true },
   { key: "bend", label: "Bend (yd/s²)", numeric: true },
+  { key: "turning_part", label: "Turning part", numeric: true },
   { key: "game_speed", label: "Game Speed (yd/s)", numeric: true },
   { key: "pressure_rate", label: "Pressure Rate", numeric: true },
   { key: "ten_yd_split", label: "10-yd Split", numeric: true },
@@ -39,6 +41,8 @@ function bendCellStyle(position: number) {
     color: position >= 0.5 ? "var(--primary-foreground)" : "var(--foreground)",
   };
 }
+
+const TAG_CLASSES = "inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium leading-4";
 
 export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: Props) {
   const { data, isPending, isError } = useQuery(edgesQuery);
@@ -82,10 +86,10 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] border-collapse text-sm">
+        <table className="w-full min-w-[1000px] border-collapse text-sm">
           <thead>
             <tr className="border-b bg-muted/60 text-left">
-              <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold">
+              <th scope="col" className="whitespace-nowrap px-4 py-3 text-right align-bottom font-semibold">
                 <abbr title="Rank by bend" className="no-underline">
                   #
                 </abbr>
@@ -98,17 +102,17 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
                     key={column.key}
                     scope="col"
                     aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}
-                    className={`whitespace-nowrap p-0 font-semibold ${column.numeric ? "text-right" : ""}`}
+                    className={`p-0 align-bottom font-semibold ${column.numeric ? "text-right" : ""}`}
                   >
                     <button
                       type="button"
                       onClick={() => handleSort(column)}
                       className={`inline-flex w-full items-center gap-1.5 px-4 py-3 transition-colors hover:text-blue ${
-                        column.numeric ? "justify-end" : ""
+                        column.numeric ? "justify-end text-right" : "text-left"
                       } ${active ? "text-blue" : "text-foreground"}`}
                     >
                       {column.label}
-                      <Icon className={`size-3.5 ${active ? "" : "opacity-40"}`} aria-hidden="true" />
+                      <Icon className={`size-3.5 shrink-0 ${active ? "" : "opacity-40"}`} aria-hidden="true" />
                     </button>
                   </th>
                 );
@@ -119,8 +123,18 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
             {rows.map((edge) => (
               <tr key={edge.name} className="border-b last:border-b-0 hover:bg-muted/40">
                 <td className="px-4 py-2.5 text-right text-muted-foreground">{bendRank.get(edge.name)}</td>
-                <th scope="row" className="whitespace-nowrap px-4 py-2.5 text-left font-semibold">
-                  {edge.name}
+                <th scope="row" className="min-w-44 px-4 py-2.5 text-left font-semibold">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="whitespace-nowrap">{edge.name}</span>
+                    {edge.role === "Lines up inside" && (
+                      <span className={`${TAG_CLASSES} bg-muted text-muted-foreground`}>Lines up inside</span>
+                    )}
+                    {edge.low_volume && (
+                      <span className={`${TAG_CLASSES} text-muted-foreground ring-1 ring-border ring-inset`}>
+                        Under 75 rushes
+                      </span>
+                    )}
+                  </span>
                 </th>
                 <td className="px-4 py-2.5 text-right">{edge.draft_year ?? "–"}</td>
                 <td className="px-4 py-2.5 text-right">{formatPick(edge.pick)}</td>
@@ -132,6 +146,13 @@ export function Leaderboard({ query, sort, dir, onQueryChange, onSortChange }: P
                   >
                     {edge.bend.toFixed(2)}
                   </span>
+                </td>
+                <td
+                  className={`px-4 py-2.5 text-right font-medium ${
+                    edge.turning_part > 0 ? "text-blue" : edge.turning_part < 0 ? "text-orange" : ""
+                  }`}
+                >
+                  {formatSigned(edge.turning_part)}
                 </td>
                 <td className="px-4 py-2.5 text-right">{edge.game_speed.toFixed(2)}</td>
                 <td className="px-4 py-2.5 text-right">{formatPercent(edge.pressure_rate)}</td>

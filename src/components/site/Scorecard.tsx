@@ -1,14 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { formatCorrelation, scorecardQuery } from "@/lib/data";
+import { formatCorrelation, formatInterval, scorecardQuery } from "@/lib/data";
 
-const HEADERS = [
-  "Measure",
-  "n",
-  "Raw",
-  "After Weight",
-  "After Weight + Draft Slot",
-  "Label",
-  "Pressure (after weight + slot)",
+const HEADERS: { label: string; align: "left" | "right" }[] = [
+  { label: "Measure", align: "left" },
+  { label: "n", align: "right" },
+  { label: "Raw", align: "right" },
+  { label: "After Weight", align: "right" },
+  { label: "After Weight + Draft Slot", align: "right" },
+  { label: "90% interval", align: "right" },
+  { label: "Label", align: "left" },
+  { label: "Survives correction", align: "left" },
+  { label: "Pressure (after weight + slot)", align: "right" },
 ];
 
 const BADGE_CLASSES: Record<string, string> = {
@@ -38,16 +40,16 @@ export function Scorecard() {
 
   return (
     <div className="overflow-x-auto rounded-2xl border bg-card shadow-card">
-      <table className="w-full min-w-[820px] border-collapse text-sm">
+      <table className="w-full min-w-[1040px] border-collapse text-sm">
         <thead>
           <tr className="border-b bg-muted/60">
-            {HEADERS.map((header, index) => (
+            {HEADERS.map((header) => (
               <th
-                key={header}
+                key={header.label}
                 scope="col"
-                className={`px-4 py-3 font-semibold ${index === 0 || index === 5 ? "text-left" : "text-right"}`}
+                className={`px-4 py-3 font-semibold ${header.align === "left" ? "text-left" : "text-right"}`}
               >
-                {header}
+                {header.label}
               </th>
             ))}
           </tr>
@@ -62,6 +64,9 @@ export function Scorecard() {
               <CorrelationCell value={row.raw} />
               <CorrelationCell value={row.weight} />
               <CorrelationCell value={row.weight_and_slot} />
+              <td className="whitespace-nowrap px-4 py-2.5 text-right text-muted-foreground">
+                {formatInterval(row.interval)}
+              </td>
               <td className="px-4 py-2.5">
                 <span
                   className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
@@ -71,6 +76,7 @@ export function Scorecard() {
                   {row.label}
                 </span>
               </td>
+              <td className="px-4 py-2.5 font-semibold">{row.survives_correction ? "Yes" : ""}</td>
               <CorrelationCell value={row.pressure_weight_and_slot} />
             </tr>
           ))}
