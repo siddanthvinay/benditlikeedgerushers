@@ -232,6 +232,9 @@ function Index() {
 
         <div className="border-y bg-card/60">
           <Section id="leaderboard" eyebrow="The rankings" title="Leaderboard">
+            <p className="-mt-5 mb-6 text-sm text-muted-foreground sm:-mt-6">
+              Turning part is bend beyond what an edge's game speed predicts.
+            </p>
             <Leaderboard
               query={query}
               sort={sort}
@@ -244,9 +247,6 @@ function Index() {
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               Edges with fewer than 75 rushes have less certain scores.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Turning part is bend beyond what an edge's game speed predicts.
             </p>
           </Section>
         </div>
@@ -286,9 +286,13 @@ function Index() {
 
         <div className="border-y bg-card/60">
           <Section id="scorecard" eyebrow="The Combine" title="Combine scorecard">
-            <p className="mb-6 max-w-3xl text-lg leading-relaxed text-foreground/85">
+            <p className="mb-2 max-w-3xl text-lg leading-relaxed text-foreground/85">
               I tested 22 Combine measures against game bend. The 10-yard split and weight were the only
               measures that held up after correcting for testing so many.
+            </p>
+            <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
+              Predictive: at least 0.30 after weight and draft slot, with an interval above zero. Weak: 0.15 or
+              higher. Ignorable: below 0.15.
             </p>
             <Scorecard />
           </Section>
