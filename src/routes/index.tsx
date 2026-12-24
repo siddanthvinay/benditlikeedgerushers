@@ -74,7 +74,7 @@ const TAKEAWAYS = [
   },
   {
     title: "Keep the hoop drill.",
-    body: "It may test things I did not measure, like balance and staying low. Teams could also try a version with a longer run-up and a wider turn next to it, but it is only an idea until someone runs it.",
+    body: "It may test things I did not measure, like balance and staying low. Teams could also try the curve drill: sprint 7 yards, then bend 50 degrees around a 3.5-yard circle. It is only an idea until someone runs it.",
   },
   {
     title: "Use bend to describe how an edge rushes.",
