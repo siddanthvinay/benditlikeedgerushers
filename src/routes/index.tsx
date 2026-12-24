@@ -3,6 +3,7 @@ import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import type { ReactNode } from "react";
 import { BendChart } from "@/components/site/BendChart";
 import bendDiagram from "@/assets/bend-diagram.png";
+import rushPaths from "@/assets/rush-paths.gif";
 import { Leaderboard } from "@/components/site/Leaderboard";
 import { Scorecard } from "@/components/site/Scorecard";
 import { DEFAULT_DIR, DEFAULT_SORT, isSortKey, type SortDir, type SortKey } from "@/lib/data";
@@ -137,7 +138,7 @@ function SiteNav() {
 function Hero() {
   return (
     <section id="top" className="scroll-mt-28 bg-primary text-primary-foreground">
-      <div className="mx-auto w-full max-w-6xl px-5 pb-28 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-48 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange sm:text-sm">
@@ -151,19 +152,28 @@ function Hero() {
             </p>
           </div>
           <figure>
-            <div className="aspect-video overflow-hidden rounded-2xl bg-primary-foreground/10 shadow-card ring-1 ring-primary-foreground/15">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/JEa7M4uo0Ds"
-                title="Laiatu Latu bends the edge for a strip-sack against Detroit"
-                className="size-full"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
+            <div className="overflow-hidden rounded-2xl bg-white p-3 shadow-card ring-1 ring-primary-foreground/15 sm:p-4">
+              <img
+                src={rushPaths}
+                alt="Animated rush paths of Laiatu Latu and Tavius Robinson. Latu turns harder and holds his speed."
+                width={969}
+                height={867}
+                className="h-auto w-full"
               />
             </div>
             <figcaption className="mt-3 text-sm text-primary-foreground/70">
-              Laiatu Latu bends the edge for a strip-sack against Detroit (2024, Week 12)
+              Laiatu Latu turns harder and holds his speed. Tavius Robinson slows down. Darker blue means more
+              sideways force.
             </figcaption>
+            <a
+              href="https://www.nfl.com/videos/latu-bends-the-edge-for-a-forced-fumble-on-goff-recovered-by-montgomery"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-foreground underline-offset-4 hover:underline"
+            >
+              Watch Latu bend the edge on NFL.com
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
           </figure>
         </div>
       </div>
