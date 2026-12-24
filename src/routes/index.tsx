@@ -72,12 +72,12 @@ const TAKEAWAYS = [
     body: "Along with weight, it was the best Combine predictor of game bend, even after accounting for draft slot.",
   },
   {
-    title: "Do not rely on the hoop drill.",
-    body: "The drill that looks the most like bend did not predict it.",
+    title: "Keep the hoop drill.",
+    body: "It may test things I did not measure, like balance and staying low. Teams could also try a version with a longer run-up and a wider turn next to it, but it is only an idea until someone runs it.",
   },
   {
-    title: "Track bend during the season.",
-    body: "It repeats quickly, so it can show an edge's skill before his pressure numbers do.",
+    title: "Use bend to describe how an edge rushes.",
+    body: "It does not replace pressure rate, which predicted later pressure at least as well. Pair bend with film.",
   },
 ];
 
@@ -217,16 +217,20 @@ function Index() {
               radius of the turn (<span className="whitespace-nowrap font-semibold text-foreground">v² ÷ r</span>).
               I measured it every 0.1 seconds on every rush using NFL tracking data.
             </p>
-            <div className="rounded-2xl border bg-card p-4 shadow-card sm:p-6">
+            <figure className="rounded-2xl border bg-card p-4 shadow-card sm:p-6">
               <img
                 src={bendDiagram}
-                alt="Diagram of an edge rusher bending around the corner, showing speed, turn radius and the sideways force"
+                alt="An edge starts behind the line of scrimmage, runs upfield past the offensive tackle and curves toward the quarterback. At one point on the curve, an arrow shows his speed (v), a line to the center of a dotted circle shows the turn radius (r), and an orange arrow toward the center shows the sideways force, v² ÷ r."
                 width={1032}
                 height={863}
                 loading="lazy"
                 className="h-auto w-full rounded-lg"
               />
-            </div>
+              <figcaption className="mt-2 text-center text-sm text-muted-foreground">
+                At any moment, the edge moves at a speed (v), and his turn matches a circle with a radius (r). A
+                tighter turn means a smaller circle, so he has to push harder toward its center.
+              </figcaption>
+            </figure>
           </div>
         </Section>
 
@@ -259,7 +263,8 @@ function Index() {
             <div className="flex flex-col gap-6">
               <p className="text-lg leading-relaxed text-foreground/85">
                 Edges in the highest bend group got pressure on 16% of rushes, compared to 9% in the lowest.
-                Over a 400-rush season, that is about 26 more pressures.
+                Over a 400-rush season, that is about 26 more pressures. Speed is a big part of that. Once game
+                speed is accounted for, bend's link to pressure drops from 0.45 to 0.16.
               </p>
               <p className="leading-relaxed text-muted-foreground">
                 Five of the 43 edges mostly line up inside. Without them, bend's link to pressure grows from
@@ -269,15 +274,16 @@ function Index() {
                 <div className="grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="rounded-2xl border bg-card p-5 shadow-card">
                     <p className="text-sm font-medium text-muted-foreground">Bend reliability</p>
-                    <p className="mt-1 text-4xl font-bold tracking-tight text-blue">0.87</p>
+                    <p className="mt-1 text-4xl font-bold tracking-tight text-blue">0.79</p>
                   </div>
                   <div className="rounded-2xl border bg-card p-5 shadow-card">
                     <p className="text-sm font-medium text-muted-foreground">Pressure reliability</p>
-                    <p className="mt-1 text-4xl font-bold tracking-tight">0.60</p>
+                    <p className="mt-1 text-4xl font-bold tracking-tight">0.53</p>
                   </div>
                 </div>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  Bend shows an edge's true skill faster than pressure does.
+                  Averaged over 1,000 random splits of each edge's games. Bend also settles faster: two samples
+                  of 25 rushes matched at 0.45 for bend and 0.18 for pressure.
                 </p>
               </div>
             </div>
@@ -288,7 +294,8 @@ function Index() {
           <Section id="scorecard" eyebrow="The Combine" title="Combine scorecard">
             <p className="mb-2 max-w-3xl text-lg leading-relaxed text-foreground/85">
               I tested 22 Combine measures against game bend. The 10-yard split and weight were the only
-              measures that held up after correcting for testing so many.
+              measures that held up after correcting for testing so many. Without the five edges who mostly
+              line up inside, both links get weaker and no longer pass that correction.
             </p>
             <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
               Predictive: at least 0.30 after weight and draft slot, with an interval above zero. Weak: 0.15 or
@@ -353,7 +360,7 @@ function Index() {
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-orange-foreground transition-opacity hover:opacity-90"
             >
-              Kaggle Writeup (Coming Soon)
+              Read the Writeup
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
             <a

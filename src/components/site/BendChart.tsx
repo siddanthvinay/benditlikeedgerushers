@@ -23,7 +23,7 @@ export function BendChart() {
 
   return (
     <figure>
-      <div className="h-72" role="img" aria-label="Bar chart of pressure rate for five bend groups, lowest to highest">
+      <div className="h-72" role="img" aria-label={`Bar chart of pressure rate for five bend groups, lowest to highest: ${groups.map((g) => formatPercent(g.rate, 0)).join(", ")}`}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={groups} margin={{ top: 28, right: 8, bottom: 4, left: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -52,7 +52,7 @@ export function BendChart() {
               <LabelList
                 dataKey="rate"
                 position="top"
-                formatter={(value: number) => formatPercent(value)}
+                formatter={(value: number) => formatPercent(value, 0)}
                 style={{ fill: "var(--foreground)", fontSize: 13, fontWeight: 600 }}
               />
             </Bar>
@@ -60,7 +60,8 @@ export function BendChart() {
         </ResponsiveContainer>
       </div>
       <figcaption className="mt-2 text-center text-sm text-muted-foreground">
-        Pressure rate by bend group, lowest to highest bend
+        I sorted the 43 edges into five groups by bend, about nine edges each. Edges in the lowest group got
+        pressure on 9% of their rushes, while edges in the highest group had a 16% pressure rate.
       </figcaption>
     </figure>
   );

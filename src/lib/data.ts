@@ -27,7 +27,6 @@ const keyResultsSchema = z.object({
   robustness: z.object({
     full_time_edges_only: z.object({
       edges: z.number(),
-      bend_reliability: z.number(),
       bend_to_pressure_after_weight_and_slot: z.number(),
       bend_to_pressure_after_speed: z.number(),
       split_to_bend_after_weight_and_slot: z.number(),
@@ -35,7 +34,6 @@ const keyResultsSchema = z.object({
     }),
     settings: z.object({
       same_order_as_main: rangeSchema,
-      reliability: rangeSchema,
       bend_to_pressure_after_weight_and_slot: rangeSchema,
       split_to_bend_after_weight_and_slot: rangeSchema,
     }),

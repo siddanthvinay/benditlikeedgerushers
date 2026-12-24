@@ -3,8 +3,9 @@
  "edges": 43,
  "seasons": "2023-2025",
  "reliability": {
-  "bend": 0.87,
-  "pressure": 0.6
+  "bend": 0.79,
+  "pressure": 0.53,
+  "method": "average of 1,000 random splits of games"
  },
  "year_to_year": {
   "bend": 0.41,
@@ -28,11 +29,15 @@
    0.33,
    0.22
   ],
-  "odd_to_even_games": [
-   0.43,
-   0.3
+  "different_halves_of_games": [
+   0.32,
+   0.21
   ],
-  "adds_beyond_pressure": 0.29
+  "same_dropback_time": [
+   0.48,
+   0.34
+  ],
+  "after_get_off": 0.36
  },
  "speed": {
   "speed_vs_bend": 0.67,
@@ -86,40 +91,12 @@
   "after_slot_interval": [
    -0.1,
    0.47
-  ],
-  "after_slot_and_weight": 0.37,
-  "thirds": [
-   {
-    "group": "Top third",
-    "edges": 14,
-    "median_snaps_pct": 0.69,
-    "pro_bowlers": [
-     "Will Anderson",
-     "Byron Young",
-     "Jared Verse"
-    ]
-   },
-   {
-    "group": "Middle third",
-    "edges": 14,
-    "median_snaps_pct": 0.54,
-    "pro_bowlers": [
-     "Tuli Tuipulotu"
-    ]
-   },
-   {
-    "group": "Bottom third",
-    "edges": 15,
-    "median_snaps_pct": 0.39,
-    "pro_bowlers": []
-   }
   ]
  },
  "rushes_scored_all_edges": 13217,
  "robustness": {
   "full_time_edges_only": {
    "edges": 38,
-   "bend_reliability": 0.82,
    "bend_to_pressure_after_weight_and_slot": 0.41,
    "bend_to_pressure_after_speed": 0.28,
    "split_to_bend_after_weight_and_slot": 0.44,
@@ -130,10 +107,6 @@
     0.84,
     0.98
    ],
-   "reliability": [
-    0.73,
-    0.87
-   ],
    "bend_to_pressure_after_weight_and_slot": [
     0.25,
     0.45
@@ -143,5 +116,37 @@
     0.61
    ]
   }
+ },
+ "two_samples_of_25_rushes": {
+  "bend": 0.45,
+  "pressure": 0.18
+ },
+ "early_season_to_later_pressure": {
+  "after_4_weeks": {
+   "bend": 0.33,
+   "pressure_rate": 0.61
+  },
+  "after_8_weeks": {
+   "bend": 0.29,
+   "pressure_rate": 0.32
+  }
+ },
+ "turning_part_to_pressure": {
+  "all": 0.14,
+  "full_time_edges": 0.28
+ },
+ "split_vs_hoop_same_30_edges": {
+  "split_explains": 0.43,
+  "hoop_explains": 0.01
+ },
+ "drill": {
+  "run_up_yd": 7,
+  "radius_yd": 3.5,
+  "turn_degrees": 50,
+  "hoop_radius_yd": 1.9,
+  "game_radius_yd": 6.5,
+  "rushes_as_tight_as_hoop": 0.011,
+  "hardest_2025_rushes_close_to_new_drill": 0.22,
+  "close_to_hoop": 0.18
  }
 }
