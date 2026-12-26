@@ -274,7 +274,10 @@ function Index() {
               <p className="text-lg leading-relaxed text-foreground/85">
                 Edges in the highest bend group got pressure on 16% of rushes, compared to 9% in the lowest.
                 Over a 400-rush season, that is about 26 more pressures. Speed is a big part of that. Once game
-                speed is accounted for, bend's link to pressure drops from 0.45 to 0.16.
+                speed is accounted for, bend's link to pressure drops from 0.45 to 0.16. But when I compare each
+                player to himself at similar speeds, his hardest-bending starts were followed by pressure 15% of
+                the time, compared to 11% for his softest. That gap shrinks without unblocked pressures and may
+                not hold on third and fourth down.
               </p>
               <p className="leading-relaxed text-muted-foreground">
                 Five of the 43 edges mostly line up inside. Without them, bend's link to pressure grows from
